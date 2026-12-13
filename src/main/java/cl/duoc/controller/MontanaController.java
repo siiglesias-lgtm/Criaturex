@@ -2,7 +2,7 @@ package cl.duoc.controller;
 
 import cl.duoc.App;
 import cl.duoc.model.Criatura;
-import cl.duoc.model.Montaña;
+import cl.duoc.model.Montana;
 import cl.duoc.repository.CriaturaRepository;
 
 import javafx.collections.FXCollections;
@@ -23,8 +23,8 @@ import java.io.IOException;
  */
 public class MontanaController {
 
-    private static final String HABITAT = Montaña.NOMBRE;
-    private static final int CAPACIDAD = Montaña.CAPACIDAD;
+    private static final String HABITAT = Montana.NOMBRE;
+    private static final int CAPACIDAD = Montana.CAPACIDAD;
 
     @FXML
     private Label lblTitulo;
@@ -44,7 +44,7 @@ public class MontanaController {
     @FXML
     private TextField txtPeso;
     @FXML
-    private ComboBox<String> cmbAlimentacion;
+    private ComboBox<String> cmbCategoria;
     @FXML
     private CheckBox chkPeligro;
 
@@ -61,24 +61,25 @@ public class MontanaController {
     @FXML
     private TableColumn<Criatura, Double> colPeso;
     @FXML
-    private TableColumn<Criatura, String> colAlimentacion;
+    private TableColumn<Criatura, String> colCategoria;
     @FXML
     private TableColumn<Criatura, Boolean> colPeligro;
 
     @FXML
     private void initialize() {
         lblTitulo.setText("REGISTRO " + HABITAT.toUpperCase());
-        lblDescripcion.setText(new Montaña().getDescripcion());
+        lblDescripcion.setText(new Montana().getDescripcion());
 
-        cmbTipo.setItems(FXCollections.observableArrayList(Montaña.TIPOS_ACEPTADOS));
-        cmbAlimentacion.setItems(FXCollections.observableArrayList(Criatura.ALIMENTACIONES));
+        cmbTipo.setItems(FXCollections.observableArrayList(Montana.TIPOS_ACEPTADOS));
+        cmbCategoria.setItems(FXCollections.observableArrayList(
+                "Cazador", "Presa", "Carroñero"));
 
         colNombre.setCellValueFactory(new PropertyValueFactory<>("nombre"));
         colEspecie.setCellValueFactory(new PropertyValueFactory<>("especie"));
         colTipo.setCellValueFactory(new PropertyValueFactory<>("tipo"));
         colEdad.setCellValueFactory(new PropertyValueFactory<>("edadMeses"));
         colPeso.setCellValueFactory(new PropertyValueFactory<>("pesoKg"));
-        colAlimentacion.setCellValueFactory(new PropertyValueFactory<>("alimentacion"));
+        colCategoria.setCellValueFactory(new PropertyValueFactory<>("alimentacion"));
         colPeligro.setCellValueFactory(new PropertyValueFactory<>("enPeligroExtincion"));
         colPeligro.setCellFactory(columna -> new TableCell<>() {
             @Override
@@ -98,16 +99,14 @@ public class MontanaController {
         String especie = txtEspecie.getText().trim();
         String textoPeso = txtPeso.getText().trim();
         String tipo = cmbTipo.getValue();
-        String alimentacion = cmbAlimentacion.getValue();
+        String categoria = cmbCategoria.getValue();
 
-        // Validación 1: campos obligatorios
         if (nombre.isBlank() || especie.isBlank()
-                || textoPeso.isBlank() || tipo == null || alimentacion == null) {
+                || textoPeso.isBlank() || tipo == null || categoria == null) {
             lblMensaje.setText("Debe completar todos los campos");
             return;
         }
 
-        // Validación 2: nombre mínimo
         if (nombre.length() < 3) {
             lblMensaje.setText("El nombre debe tener al menos 3 caracteres");
             return;
@@ -116,21 +115,18 @@ public class MontanaController {
         try {
             double peso = Double.parseDouble(textoPeso.replace(',', '.'));
 
-            // Validación 3: valores numéricos válidos
             if (peso <= 0) {
                 lblMensaje.setText("El peso debe ser mayor que cero");
                 return;
             }
 
-            // Validación 4: capacidad del hábitat
             if (CriaturaRepository.contarEn(HABITAT) >= CAPACIDAD) {
                 lblMensaje.setText("El hábitat está lleno (" + CAPACIDAD + " criaturas)");
                 return;
             }
 
-            // Validación 5: registro duplicado en el mismo hábitat
             Criatura criatura = new Criatura(nombre, especie, tipo, HABITAT,
-                    0, peso, alimentacion, chkPeligro.isSelected());
+                    0, peso, categoria, chkPeligro.isSelected());
             if (!CriaturaRepository.agregarSiNoExiste(criatura)) {
                 lblMensaje.setText("Ya existe una criatura con ese nombre en este hábitat");
                 return;
@@ -166,7 +162,7 @@ public class MontanaController {
         txtEspecie.clear();
         txtPeso.clear();
         cmbTipo.getSelectionModel().clearSelection();
-        cmbAlimentacion.getSelectionModel().clearSelection();
+        cmbCategoria.getSelectionModel().clearSelection();
         chkPeligro.setSelected(false);
     }
 

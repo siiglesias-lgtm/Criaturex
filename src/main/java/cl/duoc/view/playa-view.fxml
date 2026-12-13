@@ -33,8 +33,8 @@
                         <ComboBox fx:id="cmbTipo" prefWidth="200"/>
                         <Label text="Peso (kg):"/>
                         <TextField fx:id="txtPeso" prefWidth="200"/>
-                        <Label text="Alimentación:"/>
-                        <ComboBox fx:id="cmbAlimentacion" prefWidth="200"/>
+                        <Label text="Respiración:"/>
+                        <ComboBox fx:id="cmbRespiracion" prefWidth="200"/>
                         <CheckBox fx:id="chkPeligro" text="En peligro de extinción"/>
                         <HBox spacing="8">
                             <children>
@@ -54,7 +54,7 @@
                                 <TableColumn fx:id="colTipo" prefWidth="80" text="Tipo"/>
                                 <TableColumn fx:id="colEdad" prefWidth="60" text="Edad"/>
                                 <TableColumn fx:id="colPeso" prefWidth="60" text="Peso"/>
-                                <TableColumn fx:id="colAlimentacion" prefWidth="90" text="Alimentación"/>
+                                <TableColumn fx:id="colRespiracion" prefWidth="90" text="Respiración"/>
                                 <TableColumn fx:id="colPeligro" prefWidth="80" text="Peligro"/>
                             </columns>
                         </TableView>
