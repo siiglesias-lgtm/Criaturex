@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox alignment="TOP_CENTER" spacing="26"
+      xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="cl.duoc.controller.MainController"
+      style="-fx-background-color: #f7f8f7; -fx-border-color: #c8c8c8; -fx-border-width: 1;">
+    <padding>
+        <Insets bottom="24" left="40" right="40" top="24"/>
+    </padding>
+    <children>
+        <Label text="Criaturex"
+               style="-fx-font-size: 44px; -fx-font-weight: bold; -fx-text-fill: #1f3d2b;"/>
+        <Label text="Selecciona un hábitat para registrar animales y ver la tabla de registrados."
+               style="-fx-font-size: 14px; -fx-text-fill: #5b6b60;"/>
+
+        <HBox alignment="TOP_CENTER" spacing="40">
+            <children>
+                <VBox alignment="TOP_CENTER" spacing="10" prefWidth="200">
+                    <children>
+                        <Label text="Bosque"
+                               style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #1f3d2b;"/>
+                        <Label text="Mamíferos, aves, reptiles y anfibios" wrapText="true"
+                               textAlignment="CENTER"
+                               style="-fx-font-size: 12px; -fx-text-fill: #5b6b60;"/>
+                        <Button text="Entrar al bosque" onAction="#abrirBosque" prefWidth="160"/>
+                    </children>
+                </VBox>
+
+                <VBox alignment="TOP_CENTER" spacing="10" prefWidth="200">
+                    <children>
+                        <Label text="Montaña"
+                               style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #2b3550;"/>
+                        <Label text="Mamíferos y aves de altura" wrapText="true" textAlignment="CENTER"
+                               style="-fx-font-size: 12px; -fx-text-fill: #5b6b60;"/>
+                        <Button text="Entrar a la montaña" onAction="#abrirMontana" prefWidth="160"/>
+                    </children>
+                </VBox>
+
+                <VBox alignment="TOP_CENTER" spacing="10" prefWidth="200">
+                    <children>
+                        <Label text="Playa"
+                               style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #6b4a1f;"/>
+                        <Label text="Mamíferos, aves, reptiles y peces" wrapText="true" textAlignment="CENTER"
+                               style="-fx-font-size: 12px; -fx-text-fill: #5b6b60;"/>
+                        <Button text="Entrar a la playa" onAction="#abrirPlaya" prefWidth="160"/>
+                    </children>
+                </VBox>
+            </children>
+        </HBox>
+
+        <Button text="Salir" onAction="#salir" prefWidth="120"/>
+    </children>
+</VBox>

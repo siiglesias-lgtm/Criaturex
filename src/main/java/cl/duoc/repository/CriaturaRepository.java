@@ -30,9 +30,9 @@ public class CriaturaRepository {
             throw new IllegalArgumentException("La criatura no puede ser nula.");
         }
         if (criatura.getId() == 0) {
-            dao.insertar(criatura);   // nueva
+            dao.insertar(criatura);
         } else {
-            dao.actualizar(criatura); // existente
+            dao.actualizar(criatura);
         }
     }
 
