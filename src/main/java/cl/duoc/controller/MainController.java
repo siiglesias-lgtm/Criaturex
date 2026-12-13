@@ -7,9 +7,6 @@ import javafx.fxml.FXML;
 
 import java.io.IOException;
 
-/**
- * Controlador del menú principal: permite entrar a cada hábitat.
- */
 public class MainController {
 
     @FXML
