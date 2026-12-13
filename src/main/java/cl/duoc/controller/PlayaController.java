@@ -44,7 +44,7 @@ public class PlayaController {
     @FXML
     private TextField txtPeso;
     @FXML
-    private ComboBox<String> cmbAlimentacion;
+    private ComboBox<String> cmbRespiracion;
     @FXML
     private CheckBox chkPeligro;
 
@@ -61,7 +61,7 @@ public class PlayaController {
     @FXML
     private TableColumn<Criatura, Double> colPeso;
     @FXML
-    private TableColumn<Criatura, String> colAlimentacion;
+    private TableColumn<Criatura, String> colRespiracion;
     @FXML
     private TableColumn<Criatura, Boolean> colPeligro;
 
@@ -71,14 +71,15 @@ public class PlayaController {
         lblDescripcion.setText(new Playa().getDescripcion());
 
         cmbTipo.setItems(FXCollections.observableArrayList(Playa.TIPOS_ACEPTADOS));
-        cmbAlimentacion.setItems(FXCollections.observableArrayList(Criatura.ALIMENTACIONES));
+        cmbRespiracion.setItems(FXCollections.observableArrayList(
+                "Fosas nasales", "Branquias"));
 
         colNombre.setCellValueFactory(new PropertyValueFactory<>("nombre"));
         colEspecie.setCellValueFactory(new PropertyValueFactory<>("especie"));
         colTipo.setCellValueFactory(new PropertyValueFactory<>("tipo"));
         colEdad.setCellValueFactory(new PropertyValueFactory<>("edadMeses"));
         colPeso.setCellValueFactory(new PropertyValueFactory<>("pesoKg"));
-        colAlimentacion.setCellValueFactory(new PropertyValueFactory<>("alimentacion"));
+        colRespiracion.setCellValueFactory(new PropertyValueFactory<>("alimentacion"));
         colPeligro.setCellValueFactory(new PropertyValueFactory<>("enPeligroExtincion"));
         colPeligro.setCellFactory(columna -> new TableCell<>() {
             @Override
@@ -98,16 +99,14 @@ public class PlayaController {
         String especie = txtEspecie.getText().trim();
         String textoPeso = txtPeso.getText().trim();
         String tipo = cmbTipo.getValue();
-        String alimentacion = cmbAlimentacion.getValue();
+        String respiracion = cmbRespiracion.getValue();
 
-        // Validación 1: campos obligatorios
         if (nombre.isBlank() || especie.isBlank()
-                || textoPeso.isBlank() || tipo == null || alimentacion == null) {
+                || textoPeso.isBlank() || tipo == null || respiracion == null) {
             lblMensaje.setText("Debe completar todos los campos");
             return;
         }
 
-        // Validación 2: nombre mínimo
         if (nombre.length() < 3) {
             lblMensaje.setText("El nombre debe tener al menos 3 caracteres");
             return;
@@ -116,21 +115,18 @@ public class PlayaController {
         try {
             double peso = Double.parseDouble(textoPeso.replace(',', '.'));
 
-            // Validación 3: valores numéricos válidos
             if (peso <= 0) {
                 lblMensaje.setText("El peso debe ser mayor que cero");
                 return;
             }
 
-            // Validación 4: capacidad del hábitat
             if (CriaturaRepository.contarEn(HABITAT) >= CAPACIDAD) {
                 lblMensaje.setText("El hábitat está lleno (" + CAPACIDAD + " criaturas)");
                 return;
             }
 
-            // Validación 5: registro duplicado en el mismo hábitat
             Criatura criatura = new Criatura(nombre, especie, tipo, HABITAT,
-                    0, peso, alimentacion, chkPeligro.isSelected());
+                    0, peso, respiracion, chkPeligro.isSelected());
             if (!CriaturaRepository.agregarSiNoExiste(criatura)) {
                 lblMensaje.setText("Ya existe una criatura con ese nombre en este hábitat");
                 return;
@@ -166,7 +162,7 @@ public class PlayaController {
         txtEspecie.clear();
         txtPeso.clear();
         cmbTipo.getSelectionModel().clearSelection();
-        cmbAlimentacion.getSelectionModel().clearSelection();
+        cmbRespiracion.getSelectionModel().clearSelection();
         chkPeligro.setSelected(false);
     }
 
