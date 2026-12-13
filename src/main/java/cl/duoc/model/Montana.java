@@ -1,4 +1,4 @@
 package cl.duoc.model;
 
-public class Montaña {
+public class Montana {
 }
