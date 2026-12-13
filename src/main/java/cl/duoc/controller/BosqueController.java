@@ -1,6 +1,7 @@
 package cl.duoc.controller;
 
 import cl.duoc.App;
+import cl.duoc.dao.CriaturaDAO;
 import cl.duoc.model.Bosque;
 import cl.duoc.model.Criatura;
 import cl.duoc.repository.CriaturaRepository;
@@ -88,7 +89,7 @@ public class BosqueController {
             }
         });
 
-        tblCriaturas.setItems(CriaturaRepository.obtenerPorHabitat(HABITAT));
+        tblCriaturas.setItems(CriaturaDAO.obtenerPorHabitat(HABITAT));
         actualizarTotal();
     }
 
@@ -123,7 +124,7 @@ public class BosqueController {
             }
 
             // Validación 4: capacidad del hábitat
-            if (CriaturaRepository.contarEn(HABITAT) >= CAPACIDAD) {
+            if (CriaturaDAO.contarEn(HABITAT) >= CAPACIDAD) {
                 lblMensaje.setText("El hábitat está lleno (" + CAPACIDAD + " criaturas)");
                 return;
             }
@@ -131,7 +132,7 @@ public class BosqueController {
             // Validación 5: registro duplicado en el mismo hábitat
             Criatura criatura = new Criatura(nombre, especie, tipo, HABITAT,
                     0, peso, alimentacion, chkPeligro.isSelected());
-            if (!CriaturaRepository.agregarSiNoExiste(criatura)) {
+            if (!CriaturaDAO.agregarSiNoExiste(criatura)) {
                 lblMensaje.setText("Ya existe una criatura con ese nombre en este hábitat");
                 return;
             }
@@ -151,7 +152,7 @@ public class BosqueController {
             lblMensaje.setText("Seleccione una criatura de la tabla");
             return;
         }
-        CriaturaRepository.eliminar(seleccionada);
+        CriaturaDAO.eliminar(seleccionada);
         lblMensaje.setText("Criatura eliminada correctamente");
         actualizarTotal();
     }
