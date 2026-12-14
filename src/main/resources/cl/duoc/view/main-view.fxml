@@ -6,54 +6,39 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox alignment="TOP_CENTER" spacing="26"
-      xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="cl.duoc.controller.MainController"
-      style="-fx-background-color: #f7f8f7; -fx-border-color: #c8c8c8; -fx-border-width: 1;">
+<VBox alignment="TOP_CENTER" spacing="26" style="-fx-background-color: #f7f8f7; -fx-border-color: #c8c8c8; -fx-border-width: 1;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.controller.MainController">
     <padding>
-        <Insets bottom="24" left="40" right="40" top="24"/>
+        <Insets bottom="24" left="40" right="40" top="24" />
     </padding>
     <children>
-        <Label text="Criaturex"
-               style="-fx-font-size: 44px; -fx-font-weight: bold; -fx-text-fill: #1f3d2b;"/>
-        <Label text="Selecciona un hábitat para registrar animales y ver la tabla de registrados."
-               style="-fx-font-size: 14px; -fx-text-fill: #5b6b60;"/>
+        <Label prefHeight="65.0" prefWidth="192.0" style="-fx-font-size: 44px; -fx-font-weight: bold; -fx-text-fill: #1f3d2b;" text="Criaturex" />
+      <Label text="Sistema educativo interactivo para formacion basica" textFill="#830000" />
 
         <HBox alignment="TOP_CENTER" spacing="40">
             <children>
-                <VBox alignment="TOP_CENTER" spacing="10" prefWidth="200">
+                <VBox alignment="TOP_CENTER" prefWidth="200" spacing="10">
                     <children>
-                        <Label text="Bosque"
-                               style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #1f3d2b;"/>
-                        <Label text="Mamíferos, aves, reptiles y anfibios" wrapText="true"
-                               textAlignment="CENTER"
-                               style="-fx-font-size: 12px; -fx-text-fill: #5b6b60;"/>
-                        <Button text="Entrar al bosque" onAction="#abrirBosque" prefWidth="160"/>
+                        <Label style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #1f3d2b;" text="Bosque" />
+                        <Button onAction="#abrirBosque" prefWidth="160" text="Entrar al bosque" />
                     </children>
                 </VBox>
 
-                <VBox alignment="TOP_CENTER" spacing="10" prefWidth="200">
+                <VBox alignment="TOP_CENTER" prefWidth="200" spacing="10">
                     <children>
-                        <Label text="Montaña"
-                               style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #2b3550;"/>
-                        <Label text="Mamíferos y aves de altura" wrapText="true" textAlignment="CENTER"
-                               style="-fx-font-size: 12px; -fx-text-fill: #5b6b60;"/>
-                        <Button text="Entrar a la montaña" onAction="#abrirMontana" prefWidth="160"/>
+                        <Label style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #2b3550;" text="Montaña" />
+                        <Button onAction="#abrirMontana" prefWidth="160" text="Entrar a la montaña" />
                     </children>
                 </VBox>
 
-                <VBox alignment="TOP_CENTER" spacing="10" prefWidth="200">
+                <VBox alignment="TOP_CENTER" prefWidth="200" spacing="10">
                     <children>
-                        <Label text="Playa"
-                               style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #6b4a1f;"/>
-                        <Label text="Mamíferos, aves, reptiles y peces" wrapText="true" textAlignment="CENTER"
-                               style="-fx-font-size: 12px; -fx-text-fill: #5b6b60;"/>
-                        <Button text="Entrar a la playa" onAction="#abrirPlaya" prefWidth="160"/>
+                        <Label style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #6b4a1f;" text="Playa" />
+                        <Button onAction="#abrirPlaya" prefWidth="160" text="Entrar a la playa" />
                     </children>
                 </VBox>
             </children>
         </HBox>
 
-        <Button text="Salir" onAction="#salir" prefWidth="120"/>
+        <Button onAction="#salir" prefWidth="120" text="Salir" />
     </children>
 </VBox>

@@ -11,54 +11,57 @@
 <?import javafx.scene.layout.ColumnConstraints?>
 <?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox spacing="10" prefWidth="1050" prefHeight="600"
-      xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="cl.duoc.controller.BosqueController">
+<VBox prefHeight="600" prefWidth="1050" spacing="10" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.controller.BosqueController">
     <padding>
-        <Insets bottom="16" left="16" right="16" top="16"/>
+        <Insets bottom="16" left="16" right="16" top="16" />
     </padding>
     <children>
-        <Label fx:id="lblTitulo" text="REGISTRO BOSQUE"
-               style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
-        <Label fx:id="lblDescripcion" text="Criaturas adaptadas al bosque"/>
+        <Label fx:id="lblTitulo" style="-fx-font-size: 20px; -fx-font-weight: bold;" text="REGISTRO BOSQUE" textFill="#276f00" />
+        <Label fx:id="lblDescripcion" text="Criaturas adaptadas al bosque" />
 
         <HBox spacing="20" VBox.vgrow="ALWAYS">
             <children>
                 <VBox minWidth="330" prefWidth="330" spacing="8">
                     <children>
-                        <Label text="Datos de la criatura" style="-fx-font-weight: bold;"/>
+                        <Label style="-fx-font-weight: bold;" text="Datos de la criatura" />
                         <GridPane hgap="10" vgap="8">
                             <columnConstraints>
-                                <ColumnConstraints minWidth="110"/>
-                                <ColumnConstraints hgrow="ALWAYS"/>
+                                <ColumnConstraints minWidth="110" />
+                                <ColumnConstraints hgrow="ALWAYS" />
                             </columnConstraints>
 
-                            <Label text="Nombre" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
-                            <TextField fx:id="txtNombre" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                            <Label text="Nombre:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                            <TextField fx:id="txtNombre" GridPane.columnIndex="1" GridPane.rowIndex="0" />
 
-                            <Label text="Especie" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
-                            <TextField fx:id="txtEspecie" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                            <Label text="Especie:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                            <TextField fx:id="txtEspecie" GridPane.columnIndex="1" GridPane.rowIndex="1" />
 
-                            <Label text="Tipo animal" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
-                            <ComboBox fx:id="cmbTipo" maxWidth="Infinity" promptText="Seleccione"
-                                      GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+                            <Label text="Tipo animal:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                            <ComboBox fx:id="cmbTipo" maxWidth="Infinity" promptText="Seleccione" GridPane.columnIndex="1" GridPane.rowIndex="2" />
 
-                            <Label text="Peso (kg)" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
-                            <TextField fx:id="txtPeso" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+                            <Label text="Peso (kg):" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                            <TextField fx:id="txtPeso" GridPane.columnIndex="1" GridPane.rowIndex="3" />
 
-                            <Label text="Alimentación" GridPane.columnIndex="0" GridPane.rowIndex="4"/>
-                            <ComboBox fx:id="cmbAdaptacion" maxWidth="Infinity" promptText="Seleccione"
-                                      GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+                            <Label text="Alimentacion:" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+                            <ComboBox fx:id="cmbAdaptacion" maxWidth="Infinity" promptText="Seleccione" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                     <rowConstraints>
+                        <RowConstraints />
+                        <RowConstraints />
+                        <RowConstraints />
+                        <RowConstraints />
+                        <RowConstraints />
+                     </rowConstraints>
                         </GridPane>
 
-                        <CheckBox fx:id="chkPeligro" text="En peligro de extinción"/>
+                        <CheckBox fx:id="chkPeligro" text="En peligro de extincion" />
 
                         <HBox spacing="8">
                             <children>
-                                <Button fx:id="btnGuardar" text="Registrar" onAction="#guardar"/>
-                                <Button text="Cancelar" onAction="#cancelar"/>
+                                <Button fx:id="btnGuardar" onAction="#guardar" text="Registrar" />
+                                <Button onAction="#cancelar" text="Cancelar" />
                             </children>
                         </HBox>
                     </children>
@@ -66,33 +69,27 @@
 
                 <VBox spacing="8" HBox.hgrow="ALWAYS">
                     <children>
-                        <HBox alignment="CENTER_LEFT" spacing="8">
-                            <children>
-                                <Label text="Buscar:"/>
-                                <TextField fx:id="txtBuscar" promptText="Nombre o especie..."
-                                           HBox.hgrow="ALWAYS"/>
-                            </children>
-                        </HBox>
+                        <HBox alignment="CENTER_LEFT" spacing="8" />
 
                         <TableView fx:id="tblCriaturas" VBox.vgrow="ALWAYS">
                             <columns>
-                                <TableColumn fx:id="colId" prefWidth="45" text="ID"/>
-                                <TableColumn fx:id="colNombre" prefWidth="115" text="Nombre"/>
-                                <TableColumn fx:id="colEspecie" prefWidth="115" text="Especie"/>
-                                <TableColumn fx:id="colTipo" prefWidth="95" text="Tipo"/>
-                                <TableColumn fx:id="colPeso" prefWidth="70" text="Peso"/>
-                                <TableColumn fx:id="colAdaptacion" prefWidth="140" text="Alimentación"/>
-                                <TableColumn fx:id="colPoder" prefWidth="70" text="Poder"/>
-                                <TableColumn fx:id="colPeligro" prefWidth="70" text="Peligro"/>
+                                <TableColumn fx:id="colId" prefWidth="45" text="ID" />
+                                <TableColumn fx:id="colNombre" prefWidth="115" text="Nombre" />
+                                <TableColumn fx:id="colEspecie" prefWidth="115" text="Especie" />
+                                <TableColumn fx:id="colTipo" prefWidth="95" text="Tipo" />
+                                <TableColumn fx:id="colPeso" prefWidth="70" text="Peso" />
+                                <TableColumn fx:id="colAdaptacion" prefWidth="140" text="Alimentación" />
+                                <TableColumn fx:id="colPoder" prefWidth="70" text="Poder" />
+                                <TableColumn fx:id="colPeligro" prefWidth="70" text="Peligro" />
                             </columns>
                         </TableView>
 
                         <HBox alignment="CENTER_LEFT" spacing="8">
                             <children>
-                                <Button text="Editar" onAction="#editar"/>
-                                <Button text="Eliminar" onAction="#eliminar"/>
-                                <Button text="Volver al menú" onAction="#volver"/>
-                                <Label fx:id="lblTotal" style="-fx-font-weight: bold;"/>
+                                <Button onAction="#editar" text="Editar" />
+                                <Button onAction="#eliminar" text="Eliminar" />
+                                <Button onAction="#volver" text="Volver al menu" />
+                                <Label fx:id="lblTotal" style="-fx-font-weight: bold;" />
                             </children>
                         </HBox>
                     </children>
@@ -100,6 +97,6 @@
             </children>
         </HBox>
 
-        <Label fx:id="lblMensaje" maxWidth="Infinity" minHeight="30" wrapText="true"/>
+        <Label fx:id="lblMensaje" maxWidth="Infinity" minHeight="30" wrapText="true" />
     </children>
 </VBox>
