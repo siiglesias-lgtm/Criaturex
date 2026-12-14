@@ -9,7 +9,7 @@ public class ConexionBD {
     private static final String URL =
             "jdbc:mysql://localhost:3306/criaturex?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC";
     private static final String USUARIO = "root";
-    private static final String CLAVE = "";
+    private static final String CLAVE = "admin1221";
 
     private ConexionBD() {
     }

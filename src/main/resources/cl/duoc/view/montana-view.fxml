@@ -14,7 +14,7 @@
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox prefHeight="600" prefWidth="1050" spacing="10" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.controller.MontanaController">
+<VBox prefHeight="600" prefWidth="1050" spacing="10" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.controller.MontanaController">
     <padding>
         <Insets bottom="16" left="16" right="16" top="16" />
     </padding>
@@ -69,13 +69,6 @@
 
                 <VBox spacing="8" HBox.hgrow="ALWAYS">
                     <children>
-                        <HBox alignment="CENTER_LEFT" spacing="8">
-                            <children>
-                                <Label text="Buscar:" />
-                                <TextField fx:id="txtBuscar" promptText="Nombre o especie..." HBox.hgrow="ALWAYS" />
-                            </children>
-                        </HBox>
-
                         <TableView fx:id="tblCriaturas" VBox.vgrow="ALWAYS">
                             <columns>
                                 <TableColumn fx:id="colId" prefWidth="45" text="ID" />

@@ -10,7 +10,6 @@ import javafx.beans.property.SimpleObjectProperty;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
-import javafx.collections.transformation.FilteredList;
 import javafx.fxml.FXML;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.ComboBox;
@@ -30,12 +29,11 @@ public class MontanaController {
     private Criatura enEdicion;
 
     private final ObservableList<Criatura> criaturas = FXCollections.observableArrayList();
-    private FilteredList<Criatura> filtradas;
 
     @FXML
     private Label lblTitulo, lblDescripcion, lblMensaje, lblTotal;
     @FXML
-    private TextField txtNombre, txtEspecie, txtPeso, txtBuscar;
+    private TextField txtNombre, txtEspecie, txtPeso;
     @FXML
     private ComboBox<String> cmbTipo, cmbAdaptacion;
     @FXML
@@ -71,9 +69,7 @@ public class MontanaController {
 
         tblCriaturas.setPlaceholder(new Label("No hay criaturas registradas."));
 
-        filtradas = new FilteredList<>(criaturas, c -> true);
-        tblCriaturas.setItems(filtradas);
-        txtBuscar.textProperty().addListener((obs, antes, ahora) -> aplicarFiltro());
+        tblCriaturas.setItems(criaturas);
 
         limpiarFormulario();
         cargarTabla();
@@ -83,17 +79,9 @@ public class MontanaController {
         try {
             criaturas.setAll(repo.listarPorHabitat(ID_HABITAT));
             lblTotal.setText("Total " + Montana.HABITAT + ": " + criaturas.size());
-            aplicarFiltro();
         } catch (PersistenciaException e) {
             mostrarError(e.getMessage());
         }
-    }
-
-    private void aplicarFiltro() {
-        String texto = txtBuscar.getText() == null ? "" : txtBuscar.getText().trim().toLowerCase();
-        filtradas.setPredicate(c -> texto.isEmpty()
-                || c.getNombre().toLowerCase().contains(texto)
-                || c.getEspecie().toLowerCase().contains(texto));
     }
 
     @FXML
