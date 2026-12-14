@@ -76,7 +76,7 @@
                                 <TableColumn fx:id="colEspecie" prefWidth="115" text="Especie" />
                                 <TableColumn fx:id="colTipo" prefWidth="95" text="Tipo" />
                                 <TableColumn fx:id="colPeso" prefWidth="70" text="Peso" />
-                                <TableColumn fx:id="colAdaptacion" prefWidth="140" text="Alimentación" />
+                                <TableColumn fx:id="colAdaptacion" prefWidth="140" text="Alimentacion" />
                                 <TableColumn fx:id="colPoder" prefWidth="70" text="Poder" />
                                 <TableColumn fx:id="colPeligro" prefWidth="70" text="Peligro" />
                             </columns>

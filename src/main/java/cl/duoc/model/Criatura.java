@@ -3,7 +3,6 @@ import java.util.List;
 
 public abstract class Criatura implements EnPeligroExtincion {
 
-    // Fuente única de los tipos de animal (reemplaza al enum TipoAnimal)
     public static final List<String> TIPOS_ANIMAL =
             List.of("MAMIFERO", "AVE", "REPTIL", "ANFIBIO", "PEZ", "INSECTO");
 
@@ -51,7 +50,7 @@ public abstract class Criatura implements EnPeligroExtincion {
 
     public void setEspecie(String especie) {
         if (especie == null || especie.isBlank()) {
-            throw new IllegalArgumentException("La especie no puede estar vacía.");
+            throw new IllegalArgumentException("La especie no puede estar vacia.");
         }
         this.especie = especie.trim();
     }
@@ -66,7 +65,7 @@ public abstract class Criatura implements EnPeligroExtincion {
         }
         String valor = tipoAnimal.trim().toUpperCase();
         if (!TIPOS_ANIMAL.contains(valor)) {
-            throw new IllegalArgumentException("Tipo de animal inválido: " + tipoAnimal);
+            throw new IllegalArgumentException("Tipo de animal invalido: " + tipoAnimal);
         }
         this.tipoAnimal = valor;
     }
@@ -92,12 +91,9 @@ public abstract class Criatura implements EnPeligroExtincion {
         this.enPeligroExtincion = enPeligroExtincion;
     }
 
-    /** @return hábitat: "BOSQUE", "MONTANA" o "PLAYA". */
     public abstract String getHabitat();
 
-    /** @return poder calculado según la adaptación. */
     public abstract double calcularPoder();
 
-    /** @return descripción textual de la adaptación. */
     public abstract String getDescripcionAdaptacion();
 }

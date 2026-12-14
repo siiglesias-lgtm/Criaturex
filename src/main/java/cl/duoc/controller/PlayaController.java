@@ -65,7 +65,7 @@ public class PlayaController {
         colPoder.setCellValueFactory(c -> new SimpleStringProperty(
                 String.format("%.2f", c.getValue().calcularPoder())));
         colPeligro.setCellValueFactory(c -> new SimpleStringProperty(
-                c.getValue().isEnPeligroExtincion() ? "Sí" : "No"));
+                c.getValue().isEnPeligroExtincion() ? "Si" : "No"));
 
         tblCriaturas.setPlaceholder(new Label("No hay criaturas registradas."));
 
@@ -97,7 +97,7 @@ public class PlayaController {
                 throw new IllegalArgumentException("Selecciona el tipo de animal.");
             }
             if (respiracion == null) {
-                throw new IllegalArgumentException("Selecciona la respiración.");
+                throw new IllegalArgumentException("Selecciona la respiracion.");
             }
 
             double peso = leerPeso(txtPeso.getText());
@@ -106,9 +106,9 @@ public class PlayaController {
                     chkPeligro.isSelected(), respiracion);
 
             Integer idExcluir = enEdicion == null ? null : enEdicion.getId();
-            if (existeNombre(nombre, idExcluir)) {
+            if (existeNombre(nombre, tipo, idExcluir)) {
                 throw new IllegalArgumentException(
-                        "Ya existe una criatura con ese nombre en este hábitat.");
+                        "Ya existe una criatura con ese nombre y tipo en este habitat.");
             }
             if (editando) {
                 playa.setId(enEdicion.getId());
@@ -189,10 +189,10 @@ public class PlayaController {
         tblCriaturas.getSelectionModel().clearSelection();
     }
 
-    private boolean existeNombre(String nombre, Integer idExcluir) {
-        String buscado = nombre.trim().toLowerCase();
+    private boolean existeNombre(String nombre, String tipo, Integer idExcluir) {
         return criaturas.stream().anyMatch(c ->
-                c.getNombre().toLowerCase().equals(buscado)
+                c.getNombre().equalsIgnoreCase(nombre.trim())
+                        && c.getTipoAnimal().equalsIgnoreCase(tipo.trim())
                         && (idExcluir == null || c.getId() != idExcluir));
     }
 
@@ -200,7 +200,7 @@ public class PlayaController {
         try {
             return Double.parseDouble(texto.trim().replace(',', '.'));
         } catch (NumberFormatException | NullPointerException e) {
-            throw new IllegalArgumentException("El peso debe ser un número mayor que cero.");
+            throw new IllegalArgumentException("El peso debe ser un numero mayor que cero.");
         }
     }
 

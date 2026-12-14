@@ -14,7 +14,6 @@ public class App extends Application {
 
     private static Stage ventana;
 
-    // Un solo repositorio para toda la aplicación
     private static final CriaturaRepository REPOSITORIO =
             new CriaturaRepository(new CriaturaDAOMySQL());
 
