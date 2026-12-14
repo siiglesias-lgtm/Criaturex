@@ -1,3 +1,8 @@
+-- ============================================================
+--  Criaturex - Script de base de datos
+--  Motor: MySQL 8.0
+-- ============================================================
+
 DROP DATABASE IF EXISTS criaturex;
 CREATE DATABASE criaturex CHARACTER SET utf8mb4 COLLATE utf8mb4_spanish_ci;
 USE criaturex;
