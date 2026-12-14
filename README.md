@@ -33,16 +33,6 @@ Criaturex/
   pom.xml
   README.md
 
-## Base de datos
-
-1. Abrir MySQL Workbench o la consola de MySQL.
-2. Ejecutar el script script/criaturex_mysql.sql:
-
-   mysql -u root -p < script/criaturex_mysql.sql
-
-El script crea la base criaturex, las tablas tipo_habitat y criatura,
-y carga tres registros de ejemplo.
-
 ### Modelo de datos
 
 - tipo_habitat: catalogo de habitats (1 Bosque, 2 Montana, 3 Playa).
