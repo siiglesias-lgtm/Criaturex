@@ -1,13 +1,7 @@
--- ============================================================
---  Criaturex - Script de base de datos
---  Motor: MySQL 8.0
--- ============================================================
-
 DROP DATABASE IF EXISTS criaturex;
 CREATE DATABASE criaturex CHARACTER SET utf8mb4 COLLATE utf8mb4_spanish_ci;
 USE criaturex;
 
--- Catálogo: los 3 hábitats (discriminador de la jerarquía)
 CREATE TABLE tipo_habitat (
                               id_habitat  INT         NOT NULL,
                               descripcion VARCHAR(30) NOT NULL,
@@ -15,7 +9,6 @@ CREATE TABLE tipo_habitat (
                               CONSTRAINT uq_tipo_habitat_descripcion UNIQUE (descripcion)
 );
 
--- Una tabla para los 3 subtipos; cada fila llena solo su columna propia
 CREATE TABLE criatura (
                           id                   INT           NOT NULL AUTO_INCREMENT,
                           id_habitat           INT           NOT NULL,
@@ -30,7 +23,7 @@ CREATE TABLE criatura (
                           CONSTRAINT pk_criatura PRIMARY KEY (id),
                           CONSTRAINT fk_criatura_habitat FOREIGN KEY (id_habitat)
                               REFERENCES tipo_habitat (id_habitat),
-                          CONSTRAINT uq_criatura_habitat_nombre UNIQUE (id_habitat, nombre),
+                          CONSTRAINT uq_criatura_habitat_nombre_tipo UNIQUE (id_habitat, nombre, tipo_animal),
                           CONSTRAINT ck_criatura_peso CHECK (peso > 0),
                           CONSTRAINT ck_criatura_adaptacion CHECK (
                               (id_habitat = 1 AND alimentacion IS NOT NULL AND rol IS NULL AND respiracion IS NULL) OR
@@ -40,13 +33,13 @@ CREATE TABLE criatura (
 );
 
 INSERT INTO tipo_habitat (id_habitat, descripcion) VALUES
-                                                       (1, 'Bosque'), (2, 'Montaña'), (3, 'Playa');
+                                                       (1, 'Bosque'), (2, 'Montana'), (3, 'Playa');
 
 INSERT INTO criatura (id_habitat, nombre, especie, tipo_animal, peso, en_peligro_extincion, alimentacion)
 VALUES (1, 'Rex', 'Lobo', 'MAMIFERO', 40.00, TRUE, 'CARNIVORO');
 
 INSERT INTO criatura (id_habitat, nombre, especie, tipo_animal, peso, en_peligro_extincion, rol)
-VALUES (2, 'Andes', 'Cóndor', 'AVE', 12.50, TRUE, 'CAZADOR');
+VALUES (2, 'Andes', 'Condor', 'AVE', 12.50, TRUE, 'CAZADOR');
 
 INSERT INTO criatura (id_habitat, nombre, especie, tipo_animal, peso, en_peligro_extincion, respiracion)
 VALUES (3, 'Nemo', 'Pez payaso', 'PEZ', 0.50, FALSE, 'BRANQUIAS');

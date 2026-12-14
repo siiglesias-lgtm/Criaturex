@@ -29,7 +29,7 @@ public class CriaturaDAOMySQL implements CriaturaDAO {
     @Override
     public List<Criatura> obtenerPorHabitat(int idHabitat) throws PersistenciaException {
         if (idHabitat < 1 || idHabitat > 3) {
-            throw new PersistenciaException("Hábitat inválido: " + idHabitat);
+            throw new PersistenciaException("Habitat invalido: " + idHabitat);
         }
         return consultar(SELECT_BASE + "WHERE id_habitat = ? ORDER BY id", idHabitat);
     }
@@ -69,7 +69,7 @@ public class CriaturaDAOMySQL implements CriaturaDAO {
                     rs.getString("rol"));
             case 3 -> criatura = new Playa(nombre, especie, tipoAnimal, peso, peligro,
                     rs.getString("respiracion"));
-            default -> throw new SQLException("Hábitat desconocido en la base: " + idHabitat);
+            default -> throw new SQLException("Habitat desconocido en la base: " + idHabitat);
         }
         criatura.setId(id);
         return criatura;
@@ -97,7 +97,7 @@ public class CriaturaDAOMySQL implements CriaturaDAO {
     @Override
     public void actualizar(Criatura criatura) throws PersistenciaException {
         if (criatura.getId() <= 0) {
-            throw new PersistenciaException("La criatura no tiene un identificador válido para actualizar.");
+            throw new PersistenciaException("La criatura no tiene un identificador valido para actualizar.");
         }
         String sql = "UPDATE criatura SET id_habitat = ?, nombre = ?, especie = ?, tipo_animal = ?, "
                 + "peso = ?, en_peligro_extincion = ?, alimentacion = ?, rol = ?, respiracion = ? "
@@ -117,7 +117,7 @@ public class CriaturaDAOMySQL implements CriaturaDAO {
     @Override
     public void eliminar(int id) throws PersistenciaException {
         if (id <= 0) {
-            throw new PersistenciaException("Identificador inválido para eliminar: " + id);
+            throw new PersistenciaException("Identificador invalido para eliminar: " + id);
         }
         String sql = "DELETE FROM criatura WHERE id = ?";
         try (Connection cn = ConexionBD.getConnection();

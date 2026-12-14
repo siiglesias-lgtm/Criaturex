@@ -19,8 +19,8 @@
         <Insets bottom="16" left="16" right="16" top="16" />
     </padding>
     <children>
-        <Label fx:id="lblTitulo" style="-fx-font-size: 20px; -fx-font-weight: bold;" text="REGISTRO MONTAÑA" textFill="#80470f" />
-        <Label fx:id="lblDescripcion" text="Criaturas de montaña" />
+        <Label fx:id="lblTitulo" style="-fx-font-size: 20px; -fx-font-weight: bold;" text="REGISTRO MONTANA" textFill="#80470f" />
+        <Label fx:id="lblDescripcion" text="Criaturas adaptadas a la montana" />
 
         <HBox spacing="20" VBox.vgrow="ALWAYS">
             <children>

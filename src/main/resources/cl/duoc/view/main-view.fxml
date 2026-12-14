@@ -25,8 +25,8 @@
 
                 <VBox alignment="TOP_CENTER" prefWidth="200" spacing="10">
                     <children>
-                        <Label style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #2b3550;" text="Montaña" />
-                        <Button onAction="#abrirMontana" prefWidth="160" text="Entrar a la montaña" />
+                        <Label style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #2b3550;" text="Montana" />
+                        <Button onAction="#abrirMontana" prefWidth="160" text="Entrar a la montana" />
                     </children>
                 </VBox>
 

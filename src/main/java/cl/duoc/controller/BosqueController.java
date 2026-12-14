@@ -24,7 +24,6 @@ public class BosqueController {
 
     private static final int ID_HABITAT = 1;
 
-    // El repositorio se crea una sola vez en App y se comparte
     private final CriaturaRepository repo = App.getRepositorio();
 
     private Criatura enEdicion;
@@ -66,7 +65,7 @@ public class BosqueController {
         colPoder.setCellValueFactory(c -> new SimpleStringProperty(
                 String.format("%.2f", c.getValue().calcularPoder())));
         colPeligro.setCellValueFactory(c -> new SimpleStringProperty(
-                c.getValue().isEnPeligroExtincion() ? "Sí" : "No"));
+                c.getValue().isEnPeligroExtincion() ? "Si" : "No"));
 
         tblCriaturas.setPlaceholder(new Label("No hay criaturas registradas."));
 
@@ -94,11 +93,12 @@ public class BosqueController {
             String tipo = cmbTipo.getValue();
             String alimentacion = cmbAdaptacion.getValue();
 
+
             if (tipo == null) {
                 throw new IllegalArgumentException("Selecciona el tipo de animal.");
             }
             if (alimentacion == null) {
-                throw new IllegalArgumentException("Selecciona la alimentación.");
+                throw new IllegalArgumentException("Selecciona la alimentacion.");
             }
 
             double peso = leerPeso(txtPeso.getText());
@@ -107,9 +107,9 @@ public class BosqueController {
                     chkPeligro.isSelected(), alimentacion);
 
             Integer idExcluir = enEdicion == null ? null : enEdicion.getId();
-            if (existeNombre(nombre, idExcluir)) {
+            if (existeNombre(nombre, tipo, idExcluir)) {
                 throw new IllegalArgumentException(
-                        "Ya existe una criatura con ese nombre en este hábitat.");
+                        "Ya existe una criatura con ese nombre y tipo en este habitat.");
             }
             if (editando) {
                 bosque.setId(enEdicion.getId());
@@ -190,10 +190,10 @@ public class BosqueController {
         tblCriaturas.getSelectionModel().clearSelection();
     }
 
-    private boolean existeNombre(String nombre, Integer idExcluir) {
-        String buscado = nombre.trim().toLowerCase();
+    private boolean existeNombre(String nombre, String tipo, Integer idExcluir) {
         return criaturas.stream().anyMatch(c ->
-                c.getNombre().toLowerCase().equals(buscado)
+                c.getNombre().equalsIgnoreCase(nombre.trim())
+                        && c.getTipoAnimal().equalsIgnoreCase(tipo.trim())
                         && (idExcluir == null || c.getId() != idExcluir));
     }
 
@@ -201,7 +201,7 @@ public class BosqueController {
         try {
             return Double.parseDouble(texto.trim().replace(',', '.'));
         } catch (NumberFormatException | NullPointerException e) {
-            throw new IllegalArgumentException("El peso debe ser un número mayor que cero.");
+            throw new IllegalArgumentException("El peso debe ser un numero mayor que cero.");
         }
     }
 
