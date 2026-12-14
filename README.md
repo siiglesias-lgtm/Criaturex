@@ -10,7 +10,7 @@ Seccion 015V - Grupo 3
 ## Integrantes
 
 | Nombre | Correo |
-| Sebastian Iglesias | si.iglesias@duocuc.cl |
+| Simon Iglesias | si.iglesias@duocuc.cl |
 | Bastian Levenier | ba.levenier@duocuc.cl |
 
 ## Requisitos
